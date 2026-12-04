@@ -33,6 +33,11 @@ public class Empleado {
     
     private BigDecimal salario;
     private boolean activo = true;
+    
+    public String nombreCompleto()
+    {
+        return nombres + " "+ apellidos;
+    }
 
     public Integer getIdEmpleado() {
         return idEmpleado;
