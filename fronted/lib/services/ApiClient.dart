@@ -10,7 +10,7 @@ String get baseUrl {
   // El backend corre en 8081 (el 8080 lo ocupa Evolution API).
   // Emulador Android: 10.0.2.2. Web, escritorio e iOS: localhost.
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-    return 'http://10.0.2.2:8081';
+    return 'http://localhost:8081';
   }
   return 'http://localhost:8081';
 }
