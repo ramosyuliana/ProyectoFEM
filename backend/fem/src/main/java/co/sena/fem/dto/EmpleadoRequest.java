@@ -1,5 +1,6 @@
 package co.sena.fem.dto;
 
+import co.sena.fem.util.Celulares;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -24,4 +25,9 @@ public record EmpleadoRequest(
 
     @NotNull(message = "El salario es obligatorio")
     @Positive(message = "El salario debe ser mayor que cero") BigDecimal salario
-) { }
+) {
+    /** Acepta "300 123 4567", "+57 3001234567" o "573001234567" y lo deja en 10 dígitos antes de validar. */
+    public EmpleadoRequest {
+        celular = Celulares.normalizar(celular);
+    }
+}

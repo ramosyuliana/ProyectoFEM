@@ -11,6 +11,7 @@ import 'PrestamoProvider.dart';
 import 'ReporteProvider.dart';
 import 'SesionProvider.dart';
 import 'TipoPrestamoProvider.dart';
+import 'WhatsAppProvider.dart';
 
 export 'ActualizacionProvider.dart';
 export 'AfiliacionProvider.dart';
@@ -24,6 +25,7 @@ export 'PrestamoProvider.dart';
 export 'ReporteProvider.dart';
 export 'SesionProvider.dart';
 export 'TipoPrestamoProvider.dart';
+export 'WhatsAppProvider.dart';
 
 /// Todos los providers de la app, para un único MultiProvider en main.dart.
 /// Cada pantalla carga lo suyo en initState (los providers se crean vacíos).
@@ -39,4 +41,5 @@ final List<SingleChildWidget> todosLosProviders = [
   ChangeNotifierProvider(create: (_) => FirmaProvider()),
   ChangeNotifierProvider(create: (_) => NominaProvider()),
   ChangeNotifierProvider(create: (_) => ReporteProvider()),
+  ChangeNotifierProvider(create: (_) => WhatsAppProvider()),
 ];

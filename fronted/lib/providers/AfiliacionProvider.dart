@@ -1,4 +1,4 @@
-import '../models/afiliacion.dart';
+import '../models/Afiliacion.dart';
 import '../models/EstadoCuenta.dart';
 import '../services/AfiliacionService.dart';
 import 'BaseProvider.dart';

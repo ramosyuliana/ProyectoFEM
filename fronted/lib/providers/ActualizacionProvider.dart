@@ -1,4 +1,4 @@
-import '../models/actualizacion.dart';
+import '../models/Actualizacion.dart';
 import '../services/ActualizacionService.dart';
 import 'BaseProvider.dart';
 
@@ -47,6 +47,25 @@ class ActualizacionProvider extends BaseProvider {
   Future<void> cargarPorEmpleado(int idEmpleado) => consultar(() async {
         historial = await _servicio.porEmpleado(idEmpleado);
       });
+
+  /// Actualizaciones pendientes de firma de varios empleados (pantalla "Firmas pendientes").
+  /// El backend no tiene un listado global: se consulta por empleado en paralelo.
+  List<Actualizacion> pendientes = [];
+
+  Future<void> cargarPendientes(List<int> idsEmpleados) => consultar(() async {
+        final listas = await Future.wait(idsEmpleados.map(_servicio.porEmpleado));
+        pendientes = listas.expand((l) => l).where((a) => a.pendiente).toList()
+          ..sort((a, b) => (b.fechaSolicitud ?? DateTime(0)).compareTo(a.fechaSolicitud ?? DateTime(0)));
+      });
+
+  /// Firma una actualización de la lista de pendientes.
+  Future<Actualizacion> firmarPendiente(Actualizacion a, String codigo) async {
+    actual = a;
+    final r = await firmar(codigo);
+    pendientes.removeWhere((p) => p.id == a.id && !r.pendiente);
+    notifyListeners();
+    return r;
+  }
 
   /// el empleado ingresa el código; solo entonces el cambio queda aplicado.
   /// Tras firmar, la pantalla debe llamar EmpleadoProvider.cargar() para ver los datos nuevos.

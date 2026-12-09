@@ -67,7 +67,14 @@ public class FirmaService {
 
         otp.validar(DOC, idPrestamo, Constantes.EMPLEADO, codigo);
 
-        OtpEnviado o = otp.generar(DOC, idPrestamo, Constantes.GERENTE, gerente.getNombre(), gerente.getCelular());
+        OtpEnviado o;
+        try {
+            o = otp.generar(DOC, idPrestamo, Constantes.GERENTE, gerente.getNombre(), gerente.getCelular());
+        } catch (ReglaNegocioException ex) {
+            // La firma del empleado ya quedó registrada; el código de la gerente se puede reenviar después.
+            throw new ReglaNegocioException("Firma del empleado registrada, pero no se pudo enviar el código "
+                    + "a la gerente: " + ex.getMessage() + ". Use «Reenviar código» cuando se corrija.");
+        }
         return estado(p, "Firma del empleado registrada. Se envió un código por WhatsApp a la gerente",
                 o.codigoSimulado());
     }
