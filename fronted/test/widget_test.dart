@@ -1,30 +1,43 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:fronted/main.dart';
+import 'package:fronted/theme/AppTheme.dart';
+import 'package:fronted/utils/Formato.dart';
+import 'package:fronted/widgets/Comunes.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('Formato', () {
+    test('moneda COP sin decimales', () {
+      expect(Formato.moneda(3200000), r'$3.200.000');
+    });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('periodo AAAA-MM', () {
+      expect(Formato.periodo('2026-12'), 'Diciembre 2026');
+      expect(Formato.periodoCorto('2026-12'), 'Dic 2026');
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('iniciales y nombre corto', () {
+      expect(Formato.iniciales('María Fernanda Rojas Castellanos'), 'MR');
+      expect(Formato.nombreCorto('María Fernanda Rojas Castellanos'), 'M. F. Rojas');
+    });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('leerNumero ignora separadores', () {
+      expect(Formato.leerNumero(r'$ 3.200.000'), 3200000);
+    });
+  });
+
+  testWidgets('FemCard con KvRow y chip de estado', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      theme: AppTheme.claro,
+      home: const Scaffold(
+        body: FemCard(children: [
+          KvRow('Saldo', r'$3.840.000'),
+          EstadoChip('Activo', Tono.verde),
+        ]),
+      ),
+    ));
+    expect(find.text('Saldo'), findsOneWidget);
+    expect(find.text(r'$3.840.000'), findsOneWidget);
+    expect(find.text('Activo'), findsOneWidget);
   });
 }

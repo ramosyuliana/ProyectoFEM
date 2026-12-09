@@ -2,12 +2,17 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+/// Se puede cambiar sin tocar código: flutter run --dart-define=API_URL=http://192.168.1.10:8081
+const _apiUrl = String.fromEnvironment('API_URL');
+
 String get baseUrl {
+  if (_apiUrl.isNotEmpty) return _apiUrl;
+  // El backend corre en 8081 (el 8080 lo ocupa Evolution API).
   // Emulador Android: 10.0.2.2. Web, escritorio e iOS: localhost.
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-    return 'http://10.0.2.2:8080';
+    return 'http://10.0.2.2:8081';
   }
-  return 'http://localhost:8080';
+  return 'http://localhost:8081';
 }
 
 final dio = Dio(BaseOptions(

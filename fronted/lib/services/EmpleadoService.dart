@@ -1,4 +1,4 @@
-import '../models/actualizacion.dart';
+import '../models/Actualizacion.dart';
 import '../models/Empleado.dart';
 import 'ApiClient.dart';
 

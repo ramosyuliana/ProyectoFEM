@@ -1,4 +1,4 @@
-import '../models/afiliacion.dart';
+import '../models/Afiliacion.dart';
 import '../models/EstadoCuenta.dart';
 import '../models/JsonUtil.dart';
 import 'ApiClient.dart';

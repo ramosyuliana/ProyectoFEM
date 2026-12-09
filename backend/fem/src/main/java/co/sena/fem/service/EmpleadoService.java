@@ -43,7 +43,8 @@ public class EmpleadoService {
     public Empleado crear(EmpleadoRequest r) {
         if (empleados.existsByDocumento(r.documento().trim()))
             throw new ReglaNegocioException("El documento ya está registrado");
-        if (empleados.existsByCelular(r.celular().trim()))
+        // También con indicativo: hay registros antiguos guardados como 57XXXXXXXXXX.
+        if (empleados.existsByCelular(r.celular()) || empleados.existsByCelular("57" + r.celular()))
             throw new ReglaNegocioException("El celular ya está registrado");
         return empleados.save(aplicar(new Empleado(), r));
     }

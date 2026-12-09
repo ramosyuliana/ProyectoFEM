@@ -1,0 +1,11 @@
+# Copie este archivo como fem-local.properties (misma carpeta) y ponga sus valores.
+# fem-local.properties está en .gitignore: las claves nunca se suben al repositorio.
+
+spring.datasource.username=root
+spring.datasource.password=CAMBIAR
+
+# simulado | evolution
+fem.whatsapp.modo=evolution
+# Debe ser igual a AUTHENTICATION_API_KEY de evolution-api/.env
+fem.whatsapp.evolution.apikey=CAMBIAR
+fem.whatsapp.evolution.instance=mi-bot

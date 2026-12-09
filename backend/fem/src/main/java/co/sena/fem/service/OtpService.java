@@ -49,11 +49,17 @@ public class OtpService {
     private final SecureRandom random = new SecureRandom();
 
     //Genera un código nuevo, invalida los pendientes anteriores del mismo firmante y lo envía por WhatsApp. 
-    @Transactional
+    //
+    // Primero se envía y después se guarda: si WhatsApp falla no se toca la BD y no queda un código
+    // huérfano. noRollbackFor evita que ese error marque como "solo rollback" la transacción de quien
+    // llama (p. ej. la firma del empleado, que sí debe quedar guardada) y termine en un error 500.
+    @Transactional(noRollbackFor = ReglaNegocioException.class)
     public OtpEnviado generar(String docTipo, Integer referenciaId, String firmante, String nombre, String celular) {
-        invalidarPendientes(docTipo, referenciaId, firmante);
-
         String codigo = String.format("%06d", random.nextInt(1_000_000));
+        whatsapp.enviar(celular, "Su codigo FEM es: " + codigo
+                + ". Vence en " + minutosVigencia + " minutos. No lo comparta.");
+
+        invalidarPendientes(docTipo, referenciaId, firmante);
         Firma f = new Firma();
         f.setDocTipo(docTipo);
         f.setReferenciaId(referenciaId);
@@ -65,10 +71,6 @@ public class OtpService {
         f.setEstado(Constantes.FIRMA_PENDIENTE);
         f.setIntentosFallidos(0);
         firmas.save(f);
-
-        // Si el envío falla lanza excepción y se revierte la transacción: no queda un código huérfano.
-        whatsapp.enviar(celular, "Su codigo FEM es: " + codigo
-                + ". Vence en " + minutosVigencia + " minutos. No lo comparta.");
         return new OtpEnviado(f, whatsapp.esSimulado() ? codigo : null);
     }
 

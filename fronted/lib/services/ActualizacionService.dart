@@ -1,4 +1,4 @@
-import '../models/actualizacion.dart';
+import '../models/Actualizacion.dart';
 import 'ApiClient.dart';
 
 /// Cambios de datos del empleado pendientes de firma OTP
