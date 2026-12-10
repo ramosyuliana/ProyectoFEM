@@ -64,6 +64,16 @@ public class EmpleadoService {
         empleados.save(e);
     }
 
+    /** Reactiva un empleado inactivado (deshace el borrado lógico). */
+    @Transactional
+    public void activar(Integer id) {
+        Empleado e = obtener(id);
+        if (e.isActivo())
+            throw new ReglaNegocioException("El empleado ya está activo");
+        e.setActivo(true);
+        empleados.save(e);
+    }
+
 
     public Empleado aplicar(Empleado e, EmpleadoRequest r) {
         Cargo cargo = cargos.findById(r.cargoId())

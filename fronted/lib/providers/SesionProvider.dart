@@ -1,6 +1,7 @@
 import '../models/Empleado.dart';
 import '../models/Estados.dart';
 import '../models/Usuario.dart';
+import '../services/ApiClient.dart' as api;
 import '../services/UsuarioService.dart';
 import 'BaseProvider.dart';
 
@@ -17,7 +18,7 @@ class SesionProvider extends BaseProvider {
   /// Empleado identificado por documento en la pantalla de entrada (solo con rol empleado).
   Empleado? empleadoActual;
 
-  /// "Modo simulado OTP": muestra en pantalla el código que el backend devuelve en modo simulado.
+  /// "Modo simulado OTP": el backend no envía por WhatsApp y devuelve el código para mostrarlo.
   bool modoOtpSimulado = true;
 
   bool get esGerente => rol == RolApp.gerente;
@@ -64,6 +65,7 @@ class SesionProvider extends BaseProvider {
 
   void alternarOtpSimulado(bool valor) {
     modoOtpSimulado = valor;
+    api.otpSimulado = valor; // viaja al backend en la cabecera X-Otp-Simulado
     notifyListeners();
   }
 
