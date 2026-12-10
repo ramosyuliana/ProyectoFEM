@@ -31,4 +31,6 @@ class EmpleadoService {
   }
 
   Future<void> inactivar(int id) => dio.patch('/api/empleados/$id/inactivar');
+
+  Future<void> activar(int id) => dio.patch('/api/empleados/$id/activar');
 }

@@ -50,4 +50,10 @@ public class EmpleadoController {
         servicio.inactivar(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PatchMapping("/{id}/activar")
+    public ResponseEntity<Void> activar(@PathVariable Integer id) {
+        servicio.activar(id);
+        return ResponseEntity.noContent().build();
+    }
 }

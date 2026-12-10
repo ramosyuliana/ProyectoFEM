@@ -76,6 +76,25 @@ class _EmpleadoDetalleScreenState extends State<EmpleadoDetalleScreen> {
     }
   }
 
+  Future<void> _activar() async {
+    final e = _empleado!;
+    final ok = await confirmar(
+      context,
+      titulo: 'Reactivar empleado',
+      mensaje: '¿Reactivar a ${e.nombreCompleto}? Podrá volver a afiliarse y solicitar préstamos.',
+      accion: 'Reactivar',
+    );
+    if (!ok || !mounted) return;
+    try {
+      await context.read<EmpleadoProvider>().activar(e.id!);
+      if (!mounted) return;
+      mostrarExito(context, '${e.nombreCompleto} quedó activo de nuevo.');
+      _cargar();
+    } catch (err) {
+      if (mounted) mostrarError(context, err);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final e = _empleado;
@@ -92,7 +111,10 @@ class _EmpleadoDetalleScreenState extends State<EmpleadoDetalleScreen> {
           : Row(children: [
               Expanded(child: OutlinedButton(onPressed: e.activo ? _editar : null, child: const Text('Editar datos'))),
               const SizedBox(width: 10),
-              Expanded(child: BotonPeligro('Inactivar', onPressed: e.activo ? _inactivar : null)),
+              Expanded(
+                  child: e.activo
+                      ? BotonPeligro('Inactivar', onPressed: _inactivar)
+                      : BotonLavanda('Reactivar', icono: Icons.person_add_alt, onPressed: _activar)),
             ]),
       body: EstadoCarga(
         cargando: _cargando,

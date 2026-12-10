@@ -15,11 +15,19 @@ String get baseUrl {
   return 'http://localhost:8081';
 }
 
+/// Interruptor "Modo simulado OTP" de la pantalla de entrada (lo actualiza SesionProvider).
+/// Si está activo, el backend no envía el código por WhatsApp: lo devuelve para mostrarlo en pantalla.
+bool otpSimulado = true;
+
 final dio = Dio(BaseOptions(
   baseUrl: baseUrl,
   connectTimeout: const Duration(seconds: 5),
   receiveTimeout: const Duration(seconds: 10),
-));
+))
+  ..interceptors.add(InterceptorsWrapper(onRequest: (o, h) {
+    o.headers['X-Otp-Simulado'] = otpSimulado.toString();
+    h.next(o);
+  }));
 
 /// Convierte cualquier error en un mensaje en español para el usuario.
 String mensajeError(Object e) {

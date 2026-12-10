@@ -54,4 +54,10 @@ class EmpleadoProvider extends BaseProvider {
     await _servicio.inactivar(id);
     await cargar();
   }
+
+  /// Reactiva un empleado inactivado.
+  Future<void> activar(int id) async {
+    await _servicio.activar(id);
+    await cargar();
+  }
 }
